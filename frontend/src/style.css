@@ -1,0 +1,155 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #182137;
+  background: #f5f6fa;
+  --blue: #4059ee;
+  --muted: #626e83;
+  --border: #dfe3ec;
+  --danger: #bb3141;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+.symbols, :is(p, ul, #notice):empty { display: none }
+body, h1, h2, p, ul { margin: 0 }
+button, input, textarea, select { font: inherit; color: inherit }
+button, select { cursor: pointer }
+button, .bar, .brand, .heading, header:not(.top), .actions, footer, .sort {
+  display: flex;
+  align-items: center;
+}
+button {
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 15px;
+}
+button:hover { background: #edf0f7 }
+button:disabled { opacity: .6; cursor: progress }
+button:active { transform: translateY(1px) }
+:focus-visible { outline: 3px solid #829bff; outline-offset: 3px }
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.primary { background: var(--blue); color: white; box-shadow: 0 2px 4px #1b359820 }
+.primary svg { width: 20px; height: 20px; stroke-width: 2.2 }
+.primary:hover { background: #3146d5 }
+.danger { background: var(--danger) }
+.danger:hover { background: #a22030 }
+.outline { border-color: #d6dce7; box-shadow: 0 1px 2px #1925470a }
+.quiet { color: #556179; font-weight: 500 }
+.icon { padding: 0; width: 36px; min-height: 36px; flex: none; color: var(--muted) }
+.icon:hover { color: var(--blue) }
+[data-action=delete]:hover { color: var(--danger); background: #fff0f2 }
+.wrap { width: min(1060px, 92%); margin: auto }
+.top { background: white; border-bottom: 1px solid var(--border) }
+.bar { min-height: 78px; gap: 14px }
+.brand { margin-right: auto; gap: 12px; font-size: 21px; font-weight: 720; letter-spacing: -.75px }
+.brand img { width: 32px; height: auto }
+#create { padding-inline: 19px; min-height: 42px }
+#workspace {
+  display: grid;
+  grid-template-columns: minmax(264px, 30%) minmax(0, 1fr);
+  gap: clamp(24px, 3.1vw, 42px);
+  align-items: start;
+  padding: 40px 0 80px;
+}
+.card {
+  background: white;
+  border: 1px solid #e1e5ee;
+  box-shadow: 0 2px 4px #19254705, 0 5px 12px #19254703;
+  border-radius: 17px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.cover { height: 111px; background: #cdd8ff url('/images/hills.svg') center / cover }
+.profile { padding: 0 25px 25px }
+.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none }
+#avatar { display: block; width: 92px; height: 92px; margin: -47px 0 14px; border: 4px solid white }
+h2 { font-size: 22px; letter-spacing: -.55px }
+#email { margin-top: 5px; font-size: 14px; color: var(--muted) }
+#bio { color: #42506a; margin-top: 19px; line-height: 1.6; font-size: 15px; white-space: pre-wrap }
+#interests { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 17px }
+li { font-size: 12px; font-weight: 500; background: #f0f3fa; color: #505d75; padding: 6px 10px; border-radius: 20px }
+#edit-profile { width: 100%; margin-top: 25px }
+#edit-profile svg { width: 16px }
+.heading { gap: 11px; margin: 1px 0 19px }
+h1 { font-size: 27px; letter-spacing: -.9px }
+#count { background: #e6eaff; color: #3e52cd; font-size: 14px; font-weight: 600; border-radius: 20px; padding: 4px 9px }
+.sort { position: relative; margin-left: auto; color: #52607a }
+.sort svg { position: absolute; pointer-events: none }
+.sort svg:last-child { right: 0; width: 16px }
+select { appearance: none; border: 0; background: transparent; font-size: 14px; font-weight: 500; padding: 8px 20px 8px 25px }
+#posts { display: grid; gap: 20px }
+article { padding: 23px 24px 24px }
+article header div { margin: 0 auto 0 12px }
+article h2 { font-size: 16px; letter-spacing: -.25px; margin-bottom: 4px }
+time, small { display: block; color: var(--muted); font-size: 13px }
+article p { margin-top: 17px; line-height: 1.58; white-space: pre-wrap; color: #2e384e }
+.photo { display: block; width: 100%; max-height: 620px; object-fit: contain; background: #f4f6fa; border-radius: 11px; margin-top: 17px }
+.empty, #load-status { padding: 46px 12px; text-align: center }
+.empty p { margin-top: 10px; color: var(--muted) }
+.empty button, #load-status button { margin: 20px auto 0 }
+#notice { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92%; padding: 13px 18px; border-radius: 10px; color: white; background: #202c45; box-shadow: 0 6px 30px #202c4533; font-size: 14px }
+dialog { border: 0; color: inherit; border-radius: 18px; padding: 0; width: min(480px, 94%); max-height: 92dvh; box-shadow: 0 20px 80px #16243c40 }
+dialog::backdrop { background: #0e183875 }
+body:has(dialog[open]) { overflow: hidden }
+form { padding: 22px 26px 26px }
+form header { justify-content: space-between; margin-bottom: 16px }
+form label { display: block; font-size: 14px; font-weight: 550; margin-top: 14px }
+input, textarea { display: block; font-size: 16px; font-weight: 400; line-height: 1.4; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd2df; margin-top: 7px }
+textarea { resize: vertical }
+.preview { display: block; margin-bottom: 12px; max-width: 100%; max-height: 25vh; border-radius: 10px }
+.preview.avatar { width: 58px; height: 58px; border-radius: 50% }
+.media, form [role=alert] { margin-top: 18px }
+small { margin-top: 9px }
+#confirm-text, form [role=alert] { line-height: 1.5 }
+form [role=alert] { color: var(--danger); font-size: 14px }
+footer { justify-content: flex-end; gap: 10px; margin-top: 24px }
+
+@media (max-width: 780px) {
+  .wrap { width: min(92%, 610px) }
+  #workspace { grid-template-columns: minmax(0, 1fr); padding-top: 22px }
+  .bar { min-height: 66px; gap: 6px }
+  .brand { font-size: 17px; gap: 7px }
+  .brand img { width: 25px }
+  #reset-button { padding: 0; width: 36px }
+  #reset-button span { display: none }
+  #create { font-size: 13px; padding: 0 11px; min-height: 38px; gap: 4px }
+  #create svg { width: 17px }
+  .cover { height: 74px; background-position: 50% 55% }
+  .profile { padding: 0 18px 18px; position: relative }
+  #avatar { width: 76px; height: 76px; margin: -38px 0 8px }
+  #edit-profile { position: absolute; right: 16px; top: 48px; width: auto; margin: 0; min-height: 36px; font-size: 13px; padding: 0 10px }
+  #name { font-size: 20px }
+  #bio { font-size: 14px; margin-top: 11px }
+  #interests { margin-top: 12px }
+  .heading { margin-bottom: 13px }
+  h1 { font-size: 23px }
+  article { padding: 17px }
+  article p { font-size: 15px; margin-top: 13px }
+  .photo { margin-top: 13px }
+  .avatar { width: 38px; height: 38px }
+  time { font-size: 12px }
+  #posts { gap: 15px }
+  form { padding: 18px }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 15px }
+  .brand img { width: 22px }
+  #create { padding: 0 7px }
+  #create svg { display: none }
+  .actions button { padding-inline: 8px }
+}
+
+form[inert] button[type=submit] { opacity: .6 }

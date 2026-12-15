@@ -1,0 +1,36 @@
+{
+  "profile": {
+    "id": "user-1",
+    "name": "Maya Chen",
+    "email": "maya@example.com",
+    "avatar": "/images/maya.svg",
+    "bio": "Learning to build for the web. Usually outside with a camera on weekends.",
+    "hobbies": ["Photography", "Hiking", "Design"]
+  },
+  "posts": [
+    {
+      "id": "post-3",
+      "authorId": "user-1",
+      "content": "The last few minutes of light at Mirror Lake. Worth every step up the trail.",
+      "image": "/images/mirror-lake.svg",
+      "createdAt": "2026-05-18T10:42:00.000Z",
+      "updatedAt": "2026-05-18T10:42:00.000Z"
+    },
+    {
+      "id": "post-2",
+      "authorId": "user-1",
+      "content": "My first post made it all the way from a form to the server and back! Watching the request come through in the Network tab made it click for me.",
+      "image": null,
+      "createdAt": "2026-05-16T03:15:00.000Z",
+      "updatedAt": "2026-05-16T03:15:00.000Z"
+    },
+    {
+      "id": "post-1",
+      "authorId": "user-1",
+      "content": "A small goal for this week: make something I can use every day. Starting with a place to share photos and notes.",
+      "image": null,
+      "createdAt": "2026-05-12T01:30:00.000Z",
+      "updatedAt": "2026-05-12T01:30:00.000Z"
+    }
+  ]
+}

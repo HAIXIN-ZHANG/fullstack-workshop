@@ -9,3 +9,7 @@ test-results/
 !.env.example
 .DS_Store
 *.log
+
+# Local workshop data and browser artifacts
+data/db.json*
+output/playwright/
