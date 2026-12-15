@@ -34,13 +34,11 @@ No runnable automated suite was found in the reviewed revisions. The tests here 
 
 Node 24.14.1, npm 11.11.0, local Google Chrome with Playwright. The older repositories were inspected as source only.
 
-### Review fixes on `v1-release`
+### Reset and local storage
 
-The snapshot at `ee4f500` had seven pinned source links and no feed screenshot in the README. The draft now uses a local capture of the app with fictional seed data. The seven links are preserved above.
+`POST /api/reset` requires `Content-Type: application/json` and exactly `{"confirm":true}`. Missing confirmation, extra fields and incorrect types return 400 and leave the data unchanged.
 
-Before the change, a temporary server accepted `{}` (200) and rejected an empty body, `{"x":1}` and `{"confirm":true}` (400). The new reset tests failed on that implementation (exit 1). With the shared JSON parser, only `{"confirm":true}` with JSON content type triggers a reset. Rejected requests left the temporary database byte-for-byte unchanged.
-
-In a temporary project copy, the original server and CLI ignored `DB_FILE`. After the change both used the selected test file, leaving the copy's default file intact. Unsetting the variable restored the CLI's default target. The probe exited 0.
+The server and `npm run reset` use `DB_FILE` when set and default to `data/db.json` otherwise. Use the same file for both commands and stop the server before running the reset command.
 
 | Command at `8beea1e` | Exit code | Observed result |
 | --- | --- | --- |
