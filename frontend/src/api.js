@@ -20,6 +20,7 @@ export async function createPost(data, draftKey) {
     return await request('/posts', 'POST', data, { 'Idempotency-Key': draftKey })
   } catch (error) {
     // A missing reply does not tell us whether the server wrote the post.
+    // A 201 means the server replied, but we could not parse the body to confirm publication.
     if (!error.status || error.status >= 500 || error.status === 201) {
       error.message += ' Publication unconfirmed. Retry this draft to check without duplicating it.'
     }
