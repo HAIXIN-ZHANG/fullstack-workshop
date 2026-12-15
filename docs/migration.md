@@ -36,6 +36,22 @@ Each link opens a file at the revision selected for review. Private repositories
 
 Node 24.14.1, npm 11.11.0, local Google Chrome with Playwright. The older repositories were inspected as source only.
 
+### Review fixes on `v1-release`
+
+The snapshot at `ee4f500` had seven pinned source links and no feed screenshot in the README. The draft now uses a local capture of the app with fictional seed data. The seven links are preserved above.
+
+Before the change, a temporary server accepted `{}` (200) and rejected an empty body, `{"x":1}` and `{"confirm":true}` (400). The new reset tests failed on that implementation (exit 1). With the shared JSON parser, only `{"confirm":true}` with JSON content type triggers a reset. Rejected requests left the temporary database byte-for-byte unchanged.
+
+In a temporary project copy, the original server and CLI ignored `DB_FILE`. After the change both used the selected test file, leaving the copy's default file intact. Unsetting the variable restored the CLI's default target. The probe exited 0.
+
+| Command at `8beea1e` | Exit code | Observed result |
+| --- | --- | --- |
+| `npm test` | 0 | 7 of 7 passed using temporary databases. |
+| `npm run build` | 0 | Vite 8.4.3 built the frontend from 12 modules. |
+| `npm run test:e2e` | 0 | 30 of 30 passed, including reset through the UI at 1280 × 900 and 390 × 844. The mobile run used touch emulation. |
+
+### Earlier workshop checks
+
 | Check | Observed result |
 | --- | --- |
 | `npm run dev` | Vite served the page on 5173 and proxied the profile and posts to Express on 3000. |
