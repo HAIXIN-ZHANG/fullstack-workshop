@@ -40,11 +40,13 @@ Node 24.14.1, npm 11.11.0, local Google Chrome with Playwright. The older reposi
 
 The server and `npm run reset` use `DB_FILE` when set and default to `data/db.json` otherwise. Use the same file for both commands and stop the server before running the reset command.
 
-| Command at `8beea1e` | Exit code | Observed result |
+Both test suites use temporary databases. `md5 data/db.json` returned the same digest before and after all three commands.
+
+| Command at `953aeb6` | Exit code | Observed result |
 | --- | --- | --- |
 | `npm test` | 0 | 7 of 7 passed using temporary databases. |
 | `npm run build` | 0 | Vite 8.4.3 built the frontend from 12 modules. |
-| `npm run test:e2e` | 0 | 30 of 30 passed, including reset through the UI at 1280 × 900 and 390 × 844. The mobile run used touch emulation. |
+| `npm run test:e2e` | 0 | 30 of 30 passed, including reset through the UI at 1280 × 900 and 390 × 844. The mobile run used touch emulation. No failures or skipped tests. |
 
 ### Earlier workshop checks
 
