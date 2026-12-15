@@ -39,7 +39,9 @@ Start with the [guided exercise](docs/walkthrough.md). For the shortest path thr
 
 ## Local data
 
-The first launch copies [the seed](data/seed.json) into Git-ignored `data/db.json`. Use **Reset demo data** and confirm to discard the current profile, posts and images. On a phone, use the circular arrow in the header. Reload any other open tabs after a reset.
+By default, the first launch copies [the seed](data/seed.json) into Git-ignored `data/db.json`. For an isolated demo, set `DB_FILE` to a separate file in an existing directory and use the same setting for the server and `npm run reset`.
+
+Use **Reset demo data** and confirm to discard the current profile, posts and images. On a phone, use the circular arrow in the header. Reload any other open tabs after a reset.
 
 If the server reports invalid JSON on startup, stop it and inspect `data/db.json`. Copy any work you want to keep before running `npm run reset`. The reset command reads only the seed and replaces even a malformed local file. Normal startup leaves an existing broken file untouched.
 
