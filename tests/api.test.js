@@ -65,19 +65,24 @@ test('profile patch, unchanged image on edit, explicit removal and reset', async
   assert.equal(changed.image, posts[0].image)
   await request('PATCH', path, 200, { image: null })
   assert.equal((await request('GET', path, 200)).image, null)
-  await request('POST', '/reset', 200, {})
+  await request('POST', '/reset', 200, { confirm: true })
   assert.deepEqual(await request('GET', '/profile', 200), profile)
   assert.deepEqual(await request('GET', '/posts', 200), posts)
 })
 
-test('reset requires an empty JSON object and rejects accidental writes without losing changes', async t => {
+test('reset requires only a boolean confirmation in an application/json request', async t => {
   const { request, file } = await setup(t)
   await request('POST', '/posts', 201, { content: 'Keep this post' })
   const before = await readFile(file, 'utf8')
-  for (const body of [{ content: 'Wrong endpoint' }, [], { confirm: false }, undefined]) {
+  for (const body of [
+    undefined, null, [], {}, { content: 'Wrong endpoint' },
+    { confirm: false }, { confirm: 'true' }, { confirm: 1 }, { confirm: true, extra: 1 }
+  ]) {
     await request('POST', '/reset', 400, body)
     assert.equal(await readFile(file, 'utf8'), before)
   }
+  await request('POST', '/reset', 400, { confirm: true }, { 'Content-Type': 'text/plain' })
+  assert.equal(await readFile(file, 'utf8'), before)
 })
 
 test('concurrent writes keep every post', async t => {

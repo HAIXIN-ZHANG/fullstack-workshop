@@ -47,7 +47,7 @@ for (const [width, height] of [[1280, 900], [390, 844]]) {
 
     beforeEach(async () => {
       const reset = await fetch(api.url + '/api/reset', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirm: true })
       })
       assert.equal(reset.status, 200)
       failures = []

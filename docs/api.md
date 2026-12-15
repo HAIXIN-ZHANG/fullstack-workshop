@@ -11,9 +11,9 @@ Send JSON with `Content-Type: application/json`. Responses contain the resource 
 | DELETE /api/posts/:id | — | 204 |
 | GET /api/profile | — | 200, current author |
 | PATCH /api/profile | At least one of `name`, `email`, `bio`, `hobbies`, `avatar` | 200, updated profile |
-| POST /api/reset | `{}` | 200, restored `{ profile, posts }` |
+| POST /api/reset | `{ "confirm": true }` | 200, restored `{ profile, posts }` |
 
-Reset requires an explicit empty JSON object. An absent body, an array or an object with fields returns 400 and preserves all edits.
+Reset requires `Content-Type: application/json` and a single field, `confirm`, set to the boolean `true`. A missing body, an empty object, extra fields, the string `"true"` or a different content type returns 400 and leaves edits untouched.
 
 Example post request
 
