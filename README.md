@@ -1,6 +1,8 @@
 # Fullstack Workshop
 
-Build a personal feed with vanilla JavaScript and Express.
+Build a personal feed with vanilla JavaScript and Express. [Follow one post through the code](docs/walkthrough.md).
+
+**Run locally only.** The write API has no authentication.
 
 ![Fullstack Workshop showing Maya’s demo profile, a lake photo and two text posts](docs/feed.png)
 

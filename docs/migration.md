@@ -42,7 +42,7 @@ The server and `npm run reset` use `DB_FILE` when set and default to `data/db.js
 
 Both test suites use temporary databases. `md5 data/db.json` returned the same digest before and after all three commands.
 
-| Command at `953aeb6` | Exit code | Observed result |
+| Command at `1e0b6b1` | Exit code | Observed result |
 | --- | --- | --- |
 | `npm test` | 0 | 7 of 7 passed using temporary databases. |
 | `npm run build` | 0 | Vite 8.4.3 built the frontend from 12 modules. |
