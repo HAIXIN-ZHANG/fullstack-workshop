@@ -1,58 +1,53 @@
 # Fullstack Workshop
 
-Build a personal feed with vanilla JavaScript and Express. [Follow one post through the code](docs/walkthrough.md).
-
-**Run locally only.** The write API has no authentication.
+A small social feed for learning how a web application fits together. Follow one post from a browser form, through Fetch and Express, to a JSON file and back to the page. It is written in plain JavaScript, for people who know the basics and want to see the whole path.
 
 ![Fullstack Workshop showing Maya’s demo profile, a lake photo and two text posts](docs/feed.png)
 
-Practise following a post from a browser form through Fetch and Express to a JSON file, then re-render the feed. Try a blank post or edit a deleted one to see how the UI handles errors.
+**Run it locally only.** The API has no authentication, so do not put it on a public server.
 
-## Run locally
+## Run it
 
-Use Node.js 22.13+ and npm. Run everything from the repository root.
+You need Node.js 22.13 or later and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [the feed](http://127.0.0.1:5173). Try **New post** or follow [one post through the code](docs/walkthrough.md). Stop the servers with Ctrl+C.
+Open <http://127.0.0.1:5173> and choose **New post**. Stop the servers with Ctrl+C.
 
-The browser loads HTML, CSS and vanilla JavaScript from Vite on port 5173. Vite proxies relative `/api` requests to Express on port 3000. Express owns validation and file access. For a two-terminal demonstration, run `npm run dev:backend` and `npm run dev:frontend` separately. Set the same `PORT` in both terminals to change the API port.
+## Follow the code
+
+The [walkthrough](docs/walkthrough.md) is a guided exercise. The shortest path through a text post is:
+
+[the form](frontend/src/post-form.js) → [Fetch](frontend/src/api.js) → [Express](backend/routes/posts.js) → [the data file](backend/database.js) → [the feed](frontend/src/feed.js)
+
+Vite serves the page on port 5173 and passes `/api` requests to Express on port 3000. Express validates each request and is the only part that touches the file. Once the main path is clear, look at [image uploads](frontend/src/image.js), [file writes](backend/store.js) and [retries](docs/api.md#retrying-a-post).
+
+## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run build` | Bundle the frontend into `frontend/dist/`. |
-| `npm start` | After building, serve the bundle and API at [127.0.0.1:3000](http://127.0.0.1:3000) with Vite stopped. |
-| `npm test` | Exercise Express over HTTP with isolated temporary data. |
-| `npm run test:e2e` | Drive the Vite frontend and real Express API with Playwright and temporary data. |
-| `npm run reset` | With the server stopped, discard local changes and restore the demo. |
+| `npm run dev` | Start the page and the API |
+| `npm run build` | Bundle the frontend into `frontend/dist/` |
+| `npm start` | Serve the built page and the API at <http://127.0.0.1:3000> |
+| `npm test` | Test the API with temporary data |
+| `npm run test:e2e` | Test the page and the API in a browser with temporary data |
+| `npm run reset` | Restore the demo data, with the server stopped |
 
-Browser tests use Playwright Chromium if installed, otherwise local Google Chrome. On a machine without either, `npx playwright install chromium` downloads the matching browser. The app itself needs no browser automation.
+The browser tests use Playwright's Chromium or an installed Google Chrome. If you have neither, run `npx playwright install chromium`.
 
-## Reading the code
+## Data
 
-Start with the [guided exercise](docs/walkthrough.md). For the shortest path through a text post, follow [the form](frontend/src/post-form.js) → [Fetch](frontend/src/api.js) → [Express](backend/routes/posts.js) → [the database](backend/database.js) → [the feed](frontend/src/feed.js).
+The first start copies [the sample data](data/seed.json) to `data/db.json`, which Git ignores. Use sample details and pictures only. **Reset demo data** in the page, or `npm run reset`, discards your changes.
 
-- [main.js](frontend/src/main.js) connects the buttons to the post, [profile](frontend/src/profile-form.js) and [confirmation](frontend/src/confirm-dialog.js) dialogs.
-- [server.js](backend/server.js) starts the process. [app.js](backend/app.js) connects the routes, JSON middleware and static files.
-- Save [images](frontend/src/image.js), [serialized file writes](backend/store.js) and [retry handling](docs/api.md#retrying-a-post) for a second pass.
-
-## Local data
-
-By default, the first launch copies [the seed](data/seed.json) into Git-ignored `data/db.json`. For an isolated demo, set `DB_FILE` to a separate file in an existing directory and use the same setting for the server and `npm run reset`.
+To keep a separate copy, set `DB_FILE` to a file in an existing folder, and use the same value for every command:
 
 ```sh
 DB_FILE=/tmp/workshop-demo.json npm run dev
 ```
 
-Use **Reset demo data** and confirm to discard the current profile, posts and images. On a phone, use the circular arrow in the header. Reload any other open tabs after a reset.
+If the server reports invalid JSON, copy anything you want to keep from the file, then run `npm run reset`. The whole file is rewritten on every change, so run one server for each file.
 
-If the server reports invalid JSON on startup, stop it and inspect `data/db.json`. Copy any work you want to keep before running `npm run reset`. The reset command reads only the seed and replaces even a malformed local file. Normal startup leaves an existing broken file untouched.
-
-One fictional user owns the feed. Use sample details and pictures. Each selected image is saved as a data URL in the JSON file. This teaching store rewrites the file on every change and serializes writes within one server process. Run one backend per file. There are no accounts or access controls. Keep the workshop local.
-
-See the [API reference](docs/api.md) and [migration notes and verification results](docs/migration.md).
-
-Consolidated from my earlier teaching exercises.
+[API reference](docs/api.md) · [Sources and test results](docs/migration.md)
